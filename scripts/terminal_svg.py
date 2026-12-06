@@ -56,11 +56,16 @@ def build(W):
       text {{ font: 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }}
       .p {{ fill: #7ee787; }} .cmd {{ fill: #e6edf3; }} .out {{ fill: #8b949e; }}
       .cursor {{ fill: #7ee787; animation: blink 1s steps(1) infinite; }}
+      .bg {{ fill: #0d1117; stroke: #30363d; }} .title {{ font-size: 12px; fill: #6e7681; }}
       @keyframes blink {{ 50% {{ opacity: 0; }} }}
+      @media (prefers-color-scheme: light) {{  /* Solarized Light */
+        .bg {{ fill: #fdf6e3; stroke: #eee8d5; }} .title {{ fill: #93a1a1; }}
+        .p, .cursor {{ fill: #859900; }} .cmd {{ fill: #586e75; }} .out {{ fill: #657b83; }}
+      }}
     </style>
-    <rect width="{W}" height="{H}" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <rect class="bg" width="{W}" height="{H}" rx="10" fill="#0d1117" stroke="#30363d"/>
     <circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
-    <text x="{W // 2}" y="23" text-anchor="middle" style="font-size:12px;fill:#6e7681">pavel@bolt: ~</text>
+    <text x="{W // 2}" y="23" text-anchor="middle" class="title">pavel@bolt: ~</text>
     {chr(10).join(body)}
     <text x="{PAD}" y="{cursor_y}"><set attributeName="visibility" to="hidden" begin="0s" fill="freeze"/><set attributeName="visibility" to="visible" begin="{t:.2f}s" fill="freeze"/><tspan class="p">$ </tspan><tspan class="cursor">▌</tspan></text>
     </svg>
